@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./models:/app/models
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - trainer
+
+  trainer:
+    build:
+      context: .
+      dockerfile: Dockerfile.trainer
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    restart: 'no'
+    command: >
+      bash -c "jupyter nbconvert --ExecutePreprocessor.timeout=600 --to notebook --execute data/model_training.ipynb --output data/model_training_executed.ipynb || true"
+
+networks:
+  default:
+    driver: bridge

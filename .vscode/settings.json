@@ -14,7 +14,7 @@
     "editor.wordBasedSuggestions": "off",
     "editor.acceptSuggestionOnEnter": "off",
     "editor.inlayHints.enabled": "off",
-    "editor.hover.enabled": false,
+    "editor.hover.enabled": "off",
     "python.analysis.inlayHints.variableTypes": false,
     "python.analysis.inlayHints.functionReturnTypes": false,
     "python.analysis.inlayHints.callArgumentNames": false,
