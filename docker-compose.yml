@@ -22,7 +22,7 @@ services:
       - ./models:/app/models
     restart: 'no'
     command: >
-      bash -c "jupyter nbconvert --ExecutePreprocessor.timeout=600 --to notebook --execute data/model_training.ipynb --output data/model_training_executed.ipynb || true"
+      bash -c "cd data && jupyter nbconvert --ExecutePreprocessor.timeout=600 --to notebook --execute model_training.ipynb --output model_training_executed.ipynb || true"
 
 networks:
   default:
