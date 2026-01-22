@@ -1,0 +1,11 @@
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt jupyter nbconvert pandas scikit-learn matplotlib
+
+COPY . .
+VOLUME ["/app/models", "/app/data"]
+CMD ["bash", "-c", "jupyter nbconvert --ExecutePreprocessor.timeout=600 --to notebook --execute data/model_training.ipynb --output data/model_training_executed.ipynb"]

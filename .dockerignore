@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.env*
+.venv
+venv/
+.git
+node_modules/
+data/*
+!data/model_training.ipynb
+*.ipynb_checkpoints
